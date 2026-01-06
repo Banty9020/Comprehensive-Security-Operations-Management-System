@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Guard Locations Map{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map { height: 80vh; width: 100%; }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col">
+        <h1 class="my-4">Live Guard Locations</h1>
+        <div id="map" class="rounded shadow-sm"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var map = L.map('map').setView([19.2946, 72.8596], 13); // Default view for Mira Bhayander
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            var markers = {};
+
+            function fetchGuardLocations() {
+                fetch('{% url "users:guard_locations_api" %}')
+                    .then(response => response.json())
+                    .then(data => {
+                        data.forEach(guard => {
+                            var guardId = guard.user;
+                            var lat = guard.latitude;
+                            var lng = guard.longitude;
+                            
+                            if (lat && lng) {
+                                var markerLocation = new L.LatLng(lat, lng);
+
+                                if (markers[guardId]) {
+                                    // Update existing marker
+                                    markers[guardId].setLatLng(markerLocation);
+                                } else {
+                                    // Create new marker
+                                    var newMarker = L.marker(markerLocation).addTo(map);
+                                    newMarker.bindPopup("Guard: " + guardId);
+                                    markers[guardId] = newMarker;
+                                }
+                            }
+                        });
+                    })
+                    .catch(error => console.error('Error fetching guard locations:', error));
+            }
+
+            fetchGuardLocations();
+            setInterval(fetchGuardLocations, 5000);
+        });
+    </script>
+{% endblock %}

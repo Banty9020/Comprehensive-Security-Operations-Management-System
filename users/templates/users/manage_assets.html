@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Manage Assets{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col">
+        <h1 class="my-4">Manage Assets</h1>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Asset Tag</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Condition</th>
+                            <th>Assigned To Guard</th>
+                            <th>Assigned To Building</th>
+                            <th>Last Checked</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if assets %}
+                            {% for asset in assets %}
+                            <tr>
+                                <td>{{ asset.asset_tag }}</td>
+                                <td>{{ asset.name }}</td>
+                                <td>{{ asset.description|default:"N/A" }}</td>
+                                <td><span class="badge {% if asset.condition == 'good' %}bg-success{% elif asset.condition == 'damaged' %}bg-warning{% else %}bg-danger{% endif %}">{{ asset.get_condition_display }}</span></td>
+                                <td>{{ asset.assigned_to_guard.username|default:"N/A" }}</td>
+                                <td>{{ asset.assigned_to_building.name|default:"N/A" }}</td>
+                                <td>{{ asset.last_checked }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="7">No assets found.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

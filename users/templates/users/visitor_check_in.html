@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Visitor Check-in{% endblock %}
+
+{% block content %}
+<div class="container mx-auto p-8">
+    <h1 class="text-4xl font-bold text-gray-800 mb-4">Visitor Check-in</h1>
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-700 mb-4">Search Pre-registered Visitors</h2>
+        <form method="get" action="{% url 'visitor_check_in' %}">
+            <input type="text" name="query" value="{{ query }}" placeholder="Search by name or contact info..." class="w-full p-2 border border-gray-300 rounded-md">
+            <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-md transition duration-300 mt-4">Search</button>
+        </form>
+    </div>
+
+    <div class="mt-8">
+        <h2 class="text-2xl font-semibold text-gray-700 mb-4">Results</h2>
+        {% if visitors %}
+        <div class="space-y-4">
+            {% for visitor in visitors %}
+            <div class="bg-white p-4 rounded-lg shadow-md flex justify-between items-center">
+                <div>
+                    <p class="font-bold text-lg">{{ visitor.name }}</p>
+                    <p class="text-gray-600">Purpose: {{ visitor.purpose_of_visit }}</p>
+                    <p class="text-sm text-gray-500">Expected: {{ visitor.expected_entry_time|date:"M d, Y P" }}</p>
+                </div>
+                <a href="{% url 'process_check_in' visitor.id %}" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-md">Check In</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% elif query %}
+        <p class="text-gray-600">No visitors found matching "{{ query }}".</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

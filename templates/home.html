@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    :root {
+        --dark-bg: #1a1a2e;
+        --primary-color: #007bff;
+        --secondary-color: #6c757d;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .hero-section {
+        background: url('https://buildings.honeywell.com/content/dam/hbtbt/en/images/horizontal/street-view-buildings-2880x1440.jpg') no-repeat center center;
+        background-size: cover;
+        height: 85vh;
+        position: relative;
+        color: white;
+        overflow: hidden;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6); /* Slightly darker overlay for better text contrast */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        flex-direction: column;
+    }
+
+    .hero-content {
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-title {
+        font-size: 4rem;
+        font-weight: 700;
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-lead {
+        font-size: 1.5rem;
+        max-width: 700px;
+        margin: 0 auto 2rem;
+    }
+
+    .btn-custom {
+        font-weight: 600;
+        border-radius: 50px;
+        padding: 15px 40px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-custom:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+</style>
+
+<div class="hero-section">
+    <div class="hero-overlay">
+        <div class="hero-content">
+            <h1 class="hero-title fw-bold">AVNE ENTERPRISES</h1>
+            <p class="hero-lead my-4">Your Trusted Partner in Building Security. We provide peace of mind through technology and dedicated personnel.</p>
+            <a href="{% url 'signup' %}" class="btn btn-primary btn-custom btn-lg me-2">Join Us Now</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

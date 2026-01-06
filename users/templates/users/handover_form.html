@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Shift Handover{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Shift Handover</h2>
+                <p class="card-text text-center">Your shift has ended. Please provide notes for the next guard.</p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.notes.id_for_label }}" class="form-label">Handover Notes</label>
+                        {{ form.notes }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.to_guard.id_for_label }}" class="form-label">Handing Over To (Next Guard)</label>
+                        {{ form.to_guard }}
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mt-3">Submit Handover</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

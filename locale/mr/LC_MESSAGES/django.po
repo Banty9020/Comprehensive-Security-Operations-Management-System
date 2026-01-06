@@ -1,0 +1,56 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-12 23:10+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: .\templates\base.html:14
+msgid "AVNE ENTERPRISES"
+msgstr ""
+
+#: .\templates\base.html:37
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+#: .\templates\base.html:42
+msgid "Logout"
+msgstr "लॉग आउट करा"
+
+#: .\templates\base.html:47
+msgid "Login"
+msgstr "लॉग इन करा"
+
+#: .\templates\base.html:50
+msgid "Sign Up"
+msgstr "नोंदणी करा"
+
+#: .\users\models.py:11
+msgid "Resident"
+msgstr "रहिवासी"
+
+#: .\users\models.py:12
+msgid "Guard"
+msgstr "गार्ड"
+
+#: .\users\models.py:13
+msgid "Building Admin"
+msgstr "इमारत व्यवस्थापक"
+
+#: .\users\models.py:14
+msgid "Area Admin"
+msgstr "क्षेत्र व्यवस्थापक"
+
+#: .\users\models.py:15
+msgid "Super Admin"
+msgstr "सुपर व्यवस्थापक"

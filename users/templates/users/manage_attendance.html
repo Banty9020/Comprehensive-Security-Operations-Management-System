@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Manage Attendance{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col">
+        <h1 class="my-4">Manage Guard Attendance</h1>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Guard</th>
+                            <th>Building</th>
+                            <th>Shift Start</th>
+                            <th>Shift End</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if attendance_records %}
+                            {% for record in attendance_records %}
+                            <tr>
+                                <td>{{ record.guard.username }}</td>
+                                <td>{{ record.shift.building.name }}</td>
+                                <td>{{ record.shift.start_time }}</td>
+                                <td>{{ record.shift.end_time }}</td>
+                                <td>{{ record.check_in_time|default:"N/A" }}</td>
+                                <td>{{ record.check_out_time|default:"N/A" }}</td>
+                                <td><span class="badge {% if record.status == 'on_time' %}bg-success{% elif record.status == 'late' %}bg-warning{% else %}bg-danger{% endif %}">{{ record.get_status_display }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="7">No attendance records found.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

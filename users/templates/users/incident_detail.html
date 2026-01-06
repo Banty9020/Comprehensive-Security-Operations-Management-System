@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Incident #{{ incident.id }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col">
+        <h1 class="my-4">Incident Details</h1>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title">Incident #{{ incident.id }}</h2>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Type:</strong> {{ incident.get_type_display }}</li>
+                    <li class="list-group-item"><strong>Description:</strong> {{ incident.description }}</li>
+                    <li class="list-group-item"><strong>Status:</strong> <span class="badge {% if incident.status == 'reported' %}bg-danger{% elif incident.status == 'investigating' %}bg-warning{% else %}bg-success{% endif %}">{{ incident.get_status_display }}</span></li>
+                    <li class="list-group-item"><strong>Reported By:</strong> {{ incident.reported_by_guard.username }}</li>
+                    <li class="list-group-item"><strong>Timestamp:</strong> {{ incident.timestamp }}</li>
+                    <li class="list-group-item"><strong>Location:</strong> {{ incident.location_description|default:"N/A" }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title">Update Status</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary w-100 mt-3">Update</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

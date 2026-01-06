@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Manage Emergency Alerts{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col">
+        <h1 class="my-4">Manage Emergency Alerts</h1>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>Reported By</th>
+                            <th>Building</th>
+                            <th>Timestamp</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if alerts %}
+                            {% for alert in alerts %}
+                            <tr>
+                                <td>{{ alert.id }}</td>
+                                <td>{{ alert.get_alert_type_display }}</td>
+                                <td>{{ alert.alert_by_user.username }}</td>
+                                <td>{{ alert.alert_by_user.building.name|default:"N/A" }}</td>
+                                <td>{{ alert.timestamp }}</td>
+                                <td><span class="badge {% if alert.status == 'new' %}bg-danger{% elif alert.status == 'acknowledged' %}bg-warning{% else %}bg-success{% endif %}">{{ alert.get_status_display }}</span></td>
+                                <td>
+                                    <form method="post">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="alert_id" value="{{ alert.id }}">
+                                        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                            <option value="new" {% if alert.status == 'new' %}selected{% endif %}>New</option>
+                                            <option value="acknowledged" {% if alert.status == 'acknowledged' %}selected{% endif %}>Acknowledged</option>
+                                            <option value="resolved" {% if alert.status == 'resolved' %}selected{% endif %}>Resolved</option>
+                                        </select>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="7">No emergency alerts found.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

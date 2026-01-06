@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Management System ER Diagram</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: auto;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            min-height: 95vh;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .description {
+            color: #7f8c8d;
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+        
+        .legend {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 15px;
+        }
+        
+        .legend-color {
+            width: 22px;
+            height: 22px;
+            margin-right: 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        
+        .diagram-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .entity-group {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .entity-group:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        
+        .group-header {
+            padding: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        
+        .entity {
+            margin: 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f9f9f9;
+        }
+        
+        .entity-header {
+            padding: 12px 15px;
+            font-weight: bold;
+            background: #f0f0f0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 1.1rem;
+        }
+        
+        .entity-attributes {
+            padding: 12px;
+        }
+        
+        .attribute {
+            padding: 8px 0;
+            border-bottom: 1px dashed #e8e8e8;
+            display: flex;
+            align-items: center;
+        }
+        
+        .attribute:last-child {
+            border-bottom: none;
+        }
+        
+        .pk {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        
+        .fk {
+            color: #3498db;
+            font-weight: 500;
+        }
+        
+        .relationships {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .relationships h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            text-align: center;
+            font-size: 1.8rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .relationship-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 18px;
+        }
+        
+        .relationship {
+            padding: 15px;
+            border-left: 5px solid #9b59b6;
+            background: linear-gradient(to right, #f8f9fa, #ffffff);
+            border-radius: 6px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+        }
+        
+        .relationship strong {
+            color: #2c3e50;
+            font-size: 1.05rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .diagram-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .relationship-list {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Print styles for better screenshot results */
+        @media print {
+            body {
+                background: white !important;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 10px;
+            }
+            
+            button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Security Management System ER Diagram</h1>
+            <p class="description">This Entity-Relationship Diagram illustrates the complete database structure for a comprehensive security management system with entities for users, guards, buildings, incidents, access control, and more.</p>
+        </header>
+        
+        <div class="controls">
+            <button id="toggleRelationships">Show/Hide Relationships</button>
+            <button id="toggleAttributes">Show/Hide Attributes</button>
+            <button id="printDiagram">Print/Screenshot View</button>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #e74c3c;"></div>
+                <span>Primary Key (PK)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #3498db;"></div>
+                <span>Foreign Key (FK)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #2ecc71;"></div>
+                <span>Regular Attribute</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #f1c40f;"></div>
+                <span>Relationship Indicator</span>
+            </div>
+        </div>
+        
+        <div class="diagram-container">
+            <!-- User Management Group -->
+            <div class="entity-group">
+                <div class="group-header" style="background: linear-gradient(135deg, #3498db, #2980b9);">User Management</div>
+                
+                <div class="entity">
+                    <div class="entity-header">CustomUser</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">role</div>
+                        <div class="attribute">username</div>
+                        <div class="attribute"><span class="fk">Relationships:</span> 1:1 with GuardProfile, M:1 with Building</div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">GuardProfile</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">user_id (PK)</span> <span class="fk">(FK to CustomUser)</span></div>
+                        <div class="attribute">experience</div>
+                        <div class="attribute">latitude</div>
+                        <div class="attribute">longitude</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Location Management Group -->
+            <div class="entity-group">
+                <div class="group-header" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">Location Management</div>
+                
+                <div class="entity">
+                    <div class="entity-header">Building</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">name</div>
+                        <div class="attribute">address</div>
+                        <div class="attribute"><span class="fk">Relationships:</span> M:1 with Area</div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">Area</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">name</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Security Operations Group -->
+            <div class="entity-group">
+                <div class="group-header" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">Security Operations</div>
+                
+                <div class="entity">
+                    <div class="entity-header">Entry</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">entry_type</div>
+                        <div class="attribute">vehicle_number</div>
+                        <div class="attribute"><span class="fk">guard_id (FK)</span></div>
+                        <div class="attribute"><span class="fk">building_id (FK)</span></div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">Notification</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">message</div>
+                        <div class="attribute">flat_number</div>
+                        <div class="attribute"><span class="fk">building_id (FK)</span></div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">Incident</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">type</div>
+                        <div class="attribute">status</div>
+                        <div class="attribute"><span class="fk">reported_by_guard_id (FK)</span></div>
+                        <div class="attribute"><span class="fk">assigned_to_admin_id (FK)</span></div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">DailyLogEntry</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">activity_description</div>
+                        <div class="attribute"><span class="fk">guard_id (FK)</span></div>
+                        <div class="attribute"><span class="fk">building_id (FK)</span></div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">EmergencyAlert</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">alert_type</div>
+                        <div class="attribute">timestamp</div>
+                        <div class="attribute"><span class="fk">alert_by_user_id (FK)</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Guard Management Group -->
+            <div class="entity-group">
+                <div class="group-header" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);">Guard Management</div>
+                
+                <div class="entity">
+                    <div class="entity-header">Shift</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">start_time</div>
+                        <div class="attribute">end_time</div>
+                        <div class="attribute"><span class="fk">assigned_guard_id (FK)</span></div>
+                        <div class="attribute"><span class="fk">building_id (FK)</span></div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">AttendanceRecord</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">check_in_time</div>
+                        <div class="attribute"><span class="fk">guard_id (FK)</span></div>
+                        <div class="attribute"><span class="fk">shift_id (FK)</span> (1:1)</div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">HandoverLog</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">notes</div>
+                        <div class="attribute"><span class="fk">from_guard_id (FK)</span></div>
+                        <div class="attribute"><span class="fk">to_guard_id (FK)</span></div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">Asset</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">asset_tag</div>
+                        <div class="attribute">condition</div>
+                        <div class="attribute"><span class="fk">assigned_to_guard_id (FK)</span></div>
+                        <div class="attribute"><span class="fk">assigned_to_building_id (FK)</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Visitor & Communication Group -->
+            <div class="entity-group">
+                <div class="group-header" style="background: linear-gradient(135deg, #f39c12, #e67e22);">Visitor & Communication</div>
+                
+                <div class="entity">
+                    <div class="entity-header">Visitor</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">unique_id (UUID)</div>
+                        <div class="attribute">name</div>
+                        <div class="attribute"><span class="fk">pre_registered_by_resident_id (FK)</span></div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">Visit</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">actual_entry_time</div>
+                        <div class="attribute"><span class="fk">visitor_id (FK)</span></div>
+                        <div class="attribute"><span class="fk">building_id (FK)</span></div>
+                        <div class="attribute"><span class="fk">guard_id (FK)</span></div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">FeedbackComplaint</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">type</div>
+                        <div class="attribute">message</div>
+                        <div class="attribute"><span class="fk">resident_id (FK)</span></div>
+                        <div class="attribute"><span class="fk">building_id (FK)</span></div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">GuardFeedback</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">rating</div>
+                        <div class="attribute"><span class="fk">resident_id (FK)</span></div>
+                        <div class="attribute"><span class="fk">guard_id (FK)</span></div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">Conversation</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">last_updated</div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">Message</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">content</div>
+                        <div class="attribute"><span class="fk">conversation_id (FK)</span></div>
+                        <div class="attribute"><span class="fk">sender_id (FK)</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Access Control & IoT Group -->
+            <div class="entity-group">
+                <div class="group-header" style="background: linear-gradient(135deg, #1abc9c, #16a085);">Access Control & IoT</div>
+                
+                <div class="entity">
+                    <div class="entity-header">AccessControlSystem</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">name</div>
+                        <div class="attribute">api_endpoint</div>
+                        <div class="attribute"><span class="fk">building_id (FK)</span></div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">AccessLog</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">card_id</div>
+                        <div class="attribute">status</div>
+                        <div class="attribute"><span class="fk">system_id (FK)</span></div>
+                        <div class="attribute"><span class="fk">linked_user_id (FK)</span></div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">IoTDevice</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">device_id</div>
+                        <div class="attribute">device_type</div>
+                        <div class="attribute"><span class="fk">building_id (FK)</span></div>
+                    </div>
+                </div>
+                
+                <div class="entity">
+                    <div class="entity-header">SensorReading</div>
+                    <div class="entity-attributes">
+                        <div class="attribute"><span class="pk">id (PK)</span></div>
+                        <div class="attribute">reading_type</div>
+                        <div class="attribute">value</div>
+                        <div class="attribute"><span class="fk">device_id (FK)</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="relationships" id="relationshipsSection">
+            <h2>Key Relationships</h2>
+            <div class="relationship-list">
+                <div class="relationship">
+                    <strong>CustomUser → GuardProfile</strong>: 1:1 relationship (user_id is PK and FK)
+                </div>
+                <div class="relationship">
+                    <strong>CustomUser → Building</strong>: M:1 relationship
+                </div>
+                <div class="relationship">
+                    <strong>Building → Area</strong>: M:1 relationship
+                </div>
+                <div class="relationship">
+                    <strong>Entry → Guard & Building</strong>: References guard_id and building_id
+                </div>
+                <div class="relationship">
+                    <strong>Notification → Building</strong>: References building_id
+                </div>
+                <div class="relationship">
+                    <strong>Incident → Guard & Admin</strong>: References reported_by_guard_id and assigned_to_admin_id
+                </div>
+                <div class="relationship">
+                    <strong>DailyLogEntry → Guard & Building</strong>: References guard_id and building_id
+                </div>
+                <div class="relationship">
+                    <strong>EmergencyAlert → User</strong>: References alert_by_user_id
+                </div>
+                <div class="relationship">
+                    <strong>Shift → Guard & Building</strong>: References assigned_guard_id and building_id
+                </div>
+                <div class="relationship">
+                    <strong>AttendanceRecord → Guard & Shift</strong>: 1:1 relationship with Shift
+                </div>
+                <div class="relationship">
+                    <strong>HandoverLog → Guard (From & To)</strong>: References from_guard_id and to_guard_id
+                </div>
+                <div class="relationship">
+                    <strong>Asset → Guard & Building</strong>: References assigned_to_guard_id and assigned_to_building_id
+                </div>
+                <div class="relationship">
+                    <strong>Visitor → Resident</strong>: References pre_registered_by_resident_id
+                </div>
+                <div class="relationship">
+                    <strong>Visit → Visitor, Building & Guard</strong>: References visitor_id, building_id, and guard_id
+                </div>
+                <div class="relationship">
+                    <strong>FeedbackComplaint → Resident & Building</strong>: References resident_id and building_id
+                </div>
+                <div class="relationship">
+                    <strong>GuardFeedback → Resident & Guard</strong>: References resident_id and guard_id
+                </div>
+                <div class="relationship">
+                    <strong>Message → Conversation & User</strong>: References conversation_id and sender_id
+                </div>
+                <div class="relationship">
+                    <strong>AccessControlSystem → Building</strong>: References building_id
+                </div>
+                <div class="relationship">
+                    <strong>AccessLog → System & User</strong>: References system_id and linked_user_id
+                </div>
+                <div class="relationship">
+                    <strong>IoTDevice → Building</strong>: References building_id
+                </div>
+                <div class="relationship">
+                    <strong>SensorReading → IoTDevice</strong>: References device_id
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Security Management System ER Diagram | Designed for optimal screenshot capture</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('toggleRelationships').addEventListener('click', function() {
+            const relationshipsSection = document.getElementById('relationshipsSection');
+            relationshipsSection.style.display = relationshipsSection.style.display === 'none' ? 'block' : 'none';
+        });
+        
+        document.getElementById('toggleAttributes').addEventListener('click', function() {
+            const attributes = document.querySelectorAll('.entity-attributes');
+            attributes.forEach(attr => {
+                attr.style.display = attr.style.display === 'none' ? 'block' : 'none';
+            });
+        });
+        
+        document.getElementById('printDiagram').addEventListener('click', function() {
+            window.print();
+        });
+    </script>
+</body>
+</html>

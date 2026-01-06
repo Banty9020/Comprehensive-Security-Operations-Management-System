@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Manage Feedback & Complaints{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col">
+        <h1 class="my-4">Manage Feedback & Complaints</h1>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>Message</th>
+                            <th>Building</th>
+                            <th>Resident</th>
+                            <th>Timestamp</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if feedback_records %}
+                            {% for feedback in feedback_records %}
+                            <tr>
+                                <td>{{ feedback.id }}</td>
+                                <td>{{ feedback.get_type_display }}</td>
+                                <td>{{ feedback.message }}</td>
+                                <td>{{ feedback.building.name }}</td>
+                                <td>{{ feedback.resident.username }}</td>
+                                <td>{{ feedback.timestamp }}</td>
+                                <td>
+                                    <form method="post">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="feedback_id" value="{{ feedback.id }}">
+                                        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                            <option value="new" {% if feedback.status == 'new' %}selected{% endif %}>New</option>
+                                            <option value="in_progress" {% if feedback.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                                            <option value="resolved" {% if feedback.status == 'resolved' %}selected{% endif %}>Resolved</option>
+                                        </select>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="7">No feedback or complaints found.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Messages{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col">
+        <h1 class="my-4">Your Messages</h1>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title">Conversations</h2>
+                {% if conversations %}
+                    <ul class="list-group mt-3">
+                        {% for conversation in conversations %}
+                            <a href="{% url 'conversation_detail' conversation.id %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-start">
+                                <div class="ms-2 me-auto">
+                                    <div class="fw-bold">{{ conversation.subject|default:"No Subject" }}</div>
+                                    <small class="text-muted">Last updated: {{ conversation.last_updated|timesince }} ago</small>
+                                </div>
+                                <span class="badge bg-primary rounded-pill">0 unread</span> </a>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="alert alert-info mt-3" role="alert">
+                        You have no conversations yet.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

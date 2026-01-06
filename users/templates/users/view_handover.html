@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}View Handover{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Shift Handover Log</h2>
+                {% if handover %}
+                    <p class="card-text"><strong>From Guard:</strong> {{ handover.from_guard.username }}</p>
+                    <p class="card-text"><strong>Shift:</strong> {{ handover.shift.start_time|date:"M d, Y P" }}</p>
+                    <hr>
+                    <p class="card-text">{{ handover.notes }}</p>
+                    <form method="post" class="mt-4">
+                        {% csrf_token %}
+                        <input type="hidden" name="mark_as_read" value="true">
+                        <button type="submit" class="btn btn-primary w-100">Mark as Read</button>
+                    </form>
+                {% else %}
+                    <div class="alert alert-info text-center" role="alert">
+                        No unread handover logs found.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

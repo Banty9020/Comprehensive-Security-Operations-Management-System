@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Pre-register Visitor{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="card-title text-center mb-4">Pre-register a Visitor</h1>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.name.id_for_label }}" class="form-label">Name</label>
+                        {{ form.name }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.contact_info.id_for_label }}" class="form-label">Contact Info</label>
+                        {{ form.contact_info }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.purpose_of_visit.id_for_label }}" class="form-label">Purpose of Visit</label>
+                        {{ form.purpose_of_visit }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.expected_entry_time.id_for_label }}" class="form-label">Expected Entry Time</label>
+                        {{ form.expected_entry_time }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.expected_exit_time.id_for_label }}" class="form-label">Expected Exit Time</label>
+                        {{ form.expected_exit_time }}
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mt-3">Pre-register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

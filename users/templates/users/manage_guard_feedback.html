@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Manage Guard Feedback{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col">
+        <h1 class="my-4">Manage Guard Feedback</h1>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Guard</th>
+                            <th>Building</th>
+                            <th>Resident</th>
+                            <th>Rating</th>
+                            <th>Comments</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if feedback_reports %}
+                            {% for report in feedback_reports %}
+                            <tr>
+                                <td>{{ report.guard.username }}</td>
+                                <td>{{ report.guard.building.name }}</td>
+                                <td>{{ report.resident.username }}</td>
+                                <td>{{ report.rating }} / 5</td>
+                                <td>{{ report.comments|default:"N/A" }}</td>
+                                <td>{{ report.timestamp }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6">No guard feedback reports found.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

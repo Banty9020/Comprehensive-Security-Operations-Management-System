@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Training & Resources{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col">
+        <h1 class="my-4">Training & Resources</h1>
+    </div>
+</div>
+
+<div class="row mt-4 g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title">Training Modules</h2>
+                {% if training_modules %}
+                    <div class="list-group list-group-flush mt-3">
+                        {% for module in training_modules %}
+                            <a href="{{ module.content_url }}" target="_blank" class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h5 class="mb-1">{{ module.title }}</h5>
+                                    <small>{{ module.category }}</small>
+                                </div>
+                                <p class="mb-1">{{ module.description }}</p>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-info mt-3" role="alert">
+                        No training modules available.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title">Resources</h2>
+                {% if resources %}
+                    <div class="list-group list-group-flush mt-3">
+                        {% for resource in resources %}
+                            <a href="{{ resource.file.url }}" target="_blank" class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h5 class="mb-1">{{ resource.title }}</h5>
+                                    <small>{{ resource.category }}</small>
+                                </div>
+                                <p class="mb-1">{{ resource.description }}</p>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-info mt-3" role="alert">
+                        No resources available.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

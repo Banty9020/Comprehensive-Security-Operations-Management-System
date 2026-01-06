@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Manage Incidents{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col">
+        <h1 class="my-4">Manage Incidents</h1>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Reported By</th>
+                            <th>Building</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if incidents %}
+                            {% for incident in incidents %}
+                            <tr onclick="window.location='{% url 'incident_detail' incident.id %}'" style="cursor: pointer;">
+                                <td>{{ incident.id }}</td>
+                                <td>{{ incident.get_type_display }}</td>
+                                <td>{{ incident.description }}</td>
+                                <td>{{ incident.reported_by_guard.username }}</td>
+                                <td>{{ incident.reported_by_guard.building.name }}</td>
+                                <td><span class="badge {% if incident.status == 'reported' %}bg-danger{% elif incident.status == 'investigating' %}bg-warning{% else %}bg-success{% endif %}">{{ incident.get_status_display }}</span></td>
+                                <td>{{ incident.timestamp }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="7">No incidents have been reported yet.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

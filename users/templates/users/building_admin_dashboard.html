@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% block title %}Building Admin Dashboard{% endblock %}
+{% load static %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+    :root {
+        --dark-bg: #1a1a2e;
+        --card-bg: rgba(44, 44, 68, 0.6);
+        --primary-color: #007bff;
+        --success-color: #28a745;
+        --info-color: #17a2b8;
+        --warning-color: #ffc107;
+        --danger-color: #dc3545;
+        --secondary-color: #6c757d;
+        --light-text: #e0e0e0;
+        --shadow-color: rgba(0, 0, 0, 0.25);
+    }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        background-color: var(--dark-bg);
+        color: var(--light-text);
+    }
+
+    .dashboard-header {
+        background: linear-gradient(45deg, #1a1a2e, #1a237e);
+        padding: 60px 0;
+        text-align: center;
+        margin-bottom: 40px;
+        box-shadow: 0 4px 20px var(--shadow-color);
+        border-radius: 15px;
+        color: white;
+    }
+
+    .dashboard-title {
+        font-weight: 700;
+        text-shadow: 2px 2px 4px var(--shadow-color);
+    }
+
+    .glass-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 8px 32px 0 var(--shadow-color);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        color: white;
+    }
+
+    .glass-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 48px 0 rgba(0, 0, 0, 0.4);
+    }
+    
+    .glass-card .card-title {
+        color: white;
+        font-weight: 600;
+    }
+
+    .glass-card .card-text {
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .glass-card .list-group-item {
+        background: rgba(255, 255, 255, 0.05);
+        border: none;
+        border-radius: 10px;
+        margin-bottom: 5px;
+        color: var(--light-text);
+        transition: background 0.3s ease;
+    }
+
+    .glass-card .list-group-item:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .glass-card .list-group-item small {
+        color: rgba(255, 255, 255, 0.7) !important;
+    }
+
+    .btn-group-responsive {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .btn-custom {
+        font-weight: 500;
+        border-radius: 50px;
+        padding: 12px 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .btn-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px var(--shadow-color);
+    }
+
+    .btn-warning { background-color: var(--warning-color); border: none; }
+    .btn-primary { background-color: var(--primary-color); border: none; }
+    .btn-danger { background-color: var(--danger-color); border: none; }
+    .btn-info { background-color: var(--info-color); border: none; }
+    .btn-secondary { background-color: var(--secondary-color); border: none; }
+    .btn-dark { background-color: #343a40; border: none; }
+
+    a.btn {
+        text-decoration: none;
+        color: white;
+    }
+
+    p.lead {
+        color: #b0b0d6;
+    }
+
+</style>
+
+<div class="container-fluid py-5">
+    <div class="row">
+        <div class="col">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title display-4">Building Admin Dashboard</h1>
+                <p class="lead">Oversight for {{ building.name }}</p>
+                <p class="lead">Address: {{ building.address }} | Area: {{ building.area.name }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row g-4 mb-5">
+        <div class="col-12 text-center">
+            <div class="btn-group-responsive">
+                <a href="{% url 'manage_incidents' %}" class="btn btn-warning btn-custom">Manage Incidents</a>
+                <a href="{% url 'manage_attendance' %}" class="btn btn-primary btn-custom">Manage Attendance</a>
+                <a href="{% url 'manage_alerts' %}" class="btn btn-danger btn-custom">Manage Alerts</a>
+                <a href="{% url 'manage_feedback' %}" class="btn btn-info btn-custom">Manage Feedback</a>
+                <a href="{% url 'manage_assets' %}" class="btn btn-secondary btn-custom">Manage Assets</a>
+                <a href="{% url 'manage_daily_logs' %}" class="btn btn-dark btn-custom">Manage Daily Logs</a>
+                <a href="{% url 'manage_guard_feedback' %}" class="btn btn-dark btn-custom">Manage Guard Feedback</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4 g-4">
+        <div class="col-md-6">
+            <div class="card glass-card h-100">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4">Recent Entries</h2>
+                    {% if entries %}
+                    <ul class="list-group mt-3">
+                        {% for entry in entries %}
+                        <li class="list-group-item">
+                            <p class="fw-bold mb-0">{{ entry.get_entry_type_display }} by Guard: {{ entry.guard.username }}</p>
+                            <small class="text-muted">Person: {{ entry.person_name }} | Vehicle: {{ entry.vehicle_number }} | Flat: {{ entry.flat_number|default:"N/A" }}</small>
+                            <small class="d-block text-muted">{{ entry.timestamp }}</small>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="mt-3 text-center">No entries logged for this building yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card glass-card h-100">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4">Recent Notifications</h2>
+                    {% if notifications %}
+                    <ul class="list-group mt-3">
+                        {% for notification in notifications %}
+                        <li class="list-group-item">
+                            <p class="fw-bold mb-0">{{ notification.message }}</p>
+                            <small class="text-muted">For Flat: {{ notification.flat_number }}</small>
+                            <small class="d-block text-muted">{{ notification.timestamp }}</small>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="mt-3 text-center">No notifications sent for this building yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

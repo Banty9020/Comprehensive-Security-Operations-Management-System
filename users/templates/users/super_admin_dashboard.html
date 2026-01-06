@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+{% block title %}Super Admin Dashboard{% endblock %}
+{% load static %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+    :root {
+        --dark-bg: #1a1a2e;
+        --card-bg: #2c2c44;
+        --primary-color: #007bff;
+        --success-color: #28a745;
+        --info-color: #17a2b8;
+        --warning-color: #ffc107;
+        --danger-color: #dc3545;
+        --light-text: #e0e0e0;
+        --shadow-color: rgba(0, 0, 0, 0.25);
+    }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        background-color: var(--dark-bg);
+        color: var(--light-text);
+    }
+
+    .dashboard-header {
+        background: linear-gradient(45deg, #1a1a2e, #1a237e);
+        padding: 60px 0;
+        text-align: center;
+        margin-bottom: 40px;
+        box-shadow: 0 4px 20px var(--shadow-color);
+        border-radius: 15px;
+    }
+
+    .dashboard-title {
+        font-weight: 700;
+        color: white;
+        text-shadow: 2px 2px 4px var(--shadow-color);
+    }
+
+    .dashboard-lead {
+        color: #b0b0d6;
+        font-size: 1.25rem;
+    }
+
+    .btn-group-responsive {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .btn-custom {
+        font-weight: 500;
+        border-radius: 50px;
+        padding: 12px 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px var(--shadow-color);
+    }
+
+    .card-metric {
+        background-color: var(--card-bg);
+        border: none;
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .card-metric::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--card-bg), var(--primary-color));
+        animation: card-glow 1.5s infinite alternate;
+    }
+
+    .card-metric.bg-success::before { background: linear-gradient(90deg, var(--card-bg), var(--success-color)); }
+    .card-metric.bg-info::before { background: linear-gradient(90deg, var(--card-bg), var(--info-color)); }
+    .card-metric.bg-warning::before { background: linear-gradient(90deg, var(--card-bg), var(--warning-color)); }
+
+    @keyframes card-glow {
+        from { opacity: 0.5; }
+        to { opacity: 1; }
+    }
+
+    .card-metric:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Force the text color to be white */
+    .card-metric .card-body h5,
+    .card-metric .card-body h1 {
+        color: white !important;
+    }
+
+    .metric-value {
+        font-size: 3.5rem;
+        font-weight: 700;
+    }
+
+    .metric-title {
+        font-weight: 500;
+        opacity: 0.8;
+    }
+
+    .card-action {
+        background-color: var(--card-bg);
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px var(--shadow-color);
+    }
+
+    /* Force the text color to be white for the action cards */
+    .card-action .card-title,
+    .card-action .card-text {
+        color: white !important;
+    }
+    
+    a.btn {
+        text-decoration: none;
+    }
+</style>
+
+<div class="container-fluid py-5">
+    <div class="row">
+        <div class="col">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title display-4">Super Admin Dashboard</h1>
+                <p class="dashboard-lead">Global oversight of all AVNE ENTERPRISES operations.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-12 text-center">
+            <div class="btn-group-responsive">
+                <a href="{% url 'manage_incidents' %}" class="btn btn-warning btn-custom">Manage Incidents</a>
+                <a href="{% url 'manage_attendance' %}" class="btn btn-primary btn-custom">Manage Attendance</a>
+                <a href="{% url 'manage_alerts' %}" class="btn btn-danger btn-custom">Manage Alerts</a>
+                <a href="{% url 'manage_feedback' %}" class="btn btn-info btn-custom">Manage Feedback</a>
+                <a href="{% url 'manage_assets' %}" class="btn btn-secondary btn-custom">Manage Assets</a>
+                <a href="{% url 'manage_daily_logs' %}" class="btn btn-dark btn-custom">Manage Daily Logs</a>
+                <a href="{% url 'manage_guard_feedback' %}" class="btn btn-dark btn-custom">Manage Guard Feedback</a>
+                <a href="{% url 'predictive_analysis' %}" class="btn btn-warning btn-custom">Predictive Analytics</a>
+                <a href="{% url 'patrol_optimization' %}" class="btn btn-info btn-custom">Patrol Optimization</a>
+                <a href="{% url 'bi_dashboard' %}" class="btn btn-primary btn-custom">BI Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="card card-metric bg-primary mb-3 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="metric-title">Total Users</h5>
+                    <h1 class="metric-value">{{ total_users }}</h1>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card card-metric bg-success mb-3 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="metric-title">Total Guards</h5>
+                    <h1 class="metric-value">{{ total_guards }}</h1>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card card-metric bg-info mb-3 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="metric-title">Total Buildings</h5>
+                    <h1 class="metric-value">{{ total_buildings }}</h1>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card card-metric bg-warning mb-3 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="metric-title">Total Areas</h5>
+                    <h1 class="metric-value">{{ total_areas }}</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4 g-4">
+        <div class="col-md-6">
+            <div class="card card-action shadow-sm h-100">
+                <div class="card-body d-flex flex-column justify-content-center align-items-center">
+                    <h2 class="card-title text-center">Detailed Management</h2>
+                    <p class="card-text text-center text-muted">For detailed management of all users, buildings, and areas, please use the Django Admin interface.</p>
+                    <a href="{% url 'admin:index' %}" class="btn btn-secondary btn-custom mt-3">Go to Admin Panel</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card card-action shadow-sm h-100">
+                <div class="card-body d-flex flex-column justify-content-center align-items-center">
+                    <h2 class="card-title text-center">Live Operations</h2>
+                    <p class="card-text text-center text-muted">Monitor live guard locations and operational status on the map.</p>
+                    <a href="{% url 'guard_map' %}" class="btn btn-primary btn-custom mt-3">View Guard Map</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

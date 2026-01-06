@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}BI Dashboard{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col">
+        <h1 class="my-4">Business Intelligence Dashboard</h1>
+    </div>
+</div>
+
+<div class="row mt-4 g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title">Entry Volume by Building</h2>
+                <canvas id="entryVolumeChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title">Incident Trends by Type</h2>
+                <canvas id="incidentTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Fetch and render Entry Volume Chart
+        fetch('{% url "users:entry_volume_api" %}')
+            .then(response => response.json())
+            .then(data => {
+                const labels = data.map(item => item.building__name);
+                const values = data.map(item => item.total_entries);
+                const ctx = document.getElementById('entryVolumeChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Total Entries',
+                            data: values,
+                            backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+            });
+
+        // Fetch and render Incident Trend Chart
+        fetch('{% url "users:incident_trend_api" %}')
+            .then(response => response.json())
+            .then(data => {
+                const labels = data.map(item => item.type);
+                const values = data.map(item => item.total_incidents);
+                const ctx = document.getElementById('incidentTrendChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Total Incidents',
+                            data: values,
+                            backgroundColor: ['#ff6384', '#36a2eb', '#ffce56'],
+                        }]
+                    },
+                    options: { responsive: true }
+                });
+            });
+    });
+</script>
+{% endblock %}

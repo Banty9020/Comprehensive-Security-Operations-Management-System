@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Confirm Check-in{% endblock %}
+
+{% block content %}
+<div class="container mx-auto p-8">
+    <h1 class="text-4xl font-bold text-gray-800 mb-4">Confirm Check-in</h1>
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <p class="text-xl font-semibold text-gray-700">Are you sure you want to check in {{ visitor.name }}?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-md transition duration-300 mt-4">Confirm</button>
+            <a href="{% url 'visitor_check_in' %}" class="ml-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-md">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
